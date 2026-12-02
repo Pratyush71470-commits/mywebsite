@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlipMart – Online Shopping</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--blue:#2874f0;--yellow:#ffe500;--orange:#fb641b;--bg:#f1f3f6;--card:#fff;--text:#212121;--muted:#878787;--line:#e0e0e0;--green:#388e3c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1d2026;--text:#eceff3;--muted:#9aa3ae;--line:#2f353d;--green:#6ccf72}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1d2026;--text:#eceff3;--muted:#9aa3ae;--line:#2f353d;--green:#6ccf72}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,Arial,Helvetica,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:10}
+header{background:var(--blue);position:sticky;top:env(safe-area-inset-top,0px);z-index:9;color:#fff}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 16px}
+.logo{font-style:italic;font-weight:700;font-size:22px;line-height:1}
+.logo small{display:block;font-size:11px;font-weight:400}
+.logo small b{color:var(--yellow)}
+.search{flex:1;display:flex;max-width:560px;background:#fff;border-radius:2px;overflow:hidden}
+.search input{flex:1;border:0;padding:10px 14px;font-size:14px;outline:none;color:#212121;min-width:0}
+.search button{border:0;background:#fff;color:var(--blue);padding:0 14px;font-size:18px;cursor:pointer}
+.login{background:#fff;color:var(--blue);font-weight:500;padding:7px 36px;border-radius:2px}
+.nav a.link{font-weight:500;white-space:nowrap}
+.cats{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cats div{max-width:1200px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.cat{flex:0 0 auto;text-align:center;font-weight:500;padding:4px 14px;border-radius:8px}
+.cat span{display:block;font-size:30px}
+.cat:hover{color:var(--blue)}
+main{max-width:1200px;margin:8px auto;padding:0 8px}
+.banner{height:240px;border-radius:2px;overflow:hidden;position:relative;background:var(--card)}
+.slides{display:flex;width:300%;height:100%;animation:slide 15s infinite}
+.slide{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 7%;color:#fff}
+.slide h2{margin:0 0 8px;font-size:clamp(20px,4vw,38px)}
+.slide p{margin:0 0 14px;font-size:clamp(13px,2vw,18px)}
+.slide .btn{display:inline-block;background:#fff;color:#212121;padding:8px 22px;font-weight:700;border-radius:2px}
+.slide .big{font-size:clamp(60px,12vw,120px)}
+.s1{background:linear-gradient(110deg,#2874f0,#6c9bff)}
+.s2{background:linear-gradient(110deg,#e65100,#ffa040)}
+.s3{background:linear-gradient(110deg,#00897b,#4db6ac)}
+@keyframes slide{0%,28%{transform:translateX(0)}33%,61%{transform:translateX(-33.333%)}66%,95%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
+section.box{background:var(--card);margin-top:8px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.box h3{margin:0;padding:16px 20px;font-size:20px;font-weight:500;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.box h3 a{background:var(--blue);color:#fff;font-size:13px;padding:8px 18px;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.p{padding:18px 12px;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:box-shadow .2s,transform .2s;position:relative}
+.p:hover{box-shadow:0 4px 14px rgba(0,0,0,.18);transform:translateY(-2px);z-index:1}
+.img{height:130px;display:flex;align-items:center;justify-content:center;font-size:76px;border-radius:6px;margin-bottom:10px;background:var(--bg)}
+.p h4{margin:0;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .off{color:var(--green);font-weight:500;margin:4px 0}
+.p .price{font-weight:700}
+.p .price s{color:var(--muted);font-weight:400;margin-left:6px;font-size:12px}
+.rate{display:inline-block;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;margin-top:6px}
+.add{margin-top:10px;width:100%;border:0;background:var(--orange);color:#fff;padding:8px;font-weight:700;cursor:pointer;border-radius:2px}
+.add:hover{filter:brightness(1.08)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line)}
+.perks div{background:var(--card);padding:18px;text-align:center;font-weight:500}
+.perks span{display:block;font-size:28px;margin-bottom:4px}
+footer{background:#172337;color:#fff;margin-top:16px;padding:32px 16px 40px}
+footer .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+footer h5{margin:0 0 10px;color:#878787;font-size:12px;font-weight:500;letter-spacing:.5px}
+footer a{display:block;font-size:13px;margin:6px 0}
+footer a:hover{text-decoration:underline}
+.copy{max-width:1200px;margin:24px auto 0;padding-top:16px;border-top:1px solid #3a475e;font-size:13px;color:#b8c0cc}
+@media (max-width:700px){.nav{flex-wrap:wrap;gap:8px}.search{order:3;flex-basis:100%;max-width:none}.login{padding:6px 18px}.banner{height:180px}.slide .big{display:none}.nav a.link.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">FlipMart<small>Explore <b>Plus ✦</b></small></a>
+    <div class="search"><input type="text" placeholder="Search for products, brands and more"><button aria-label="Search">🔍</button></div>
+    <a class="login" href="#top">Login</a>
+    <a class="link hide" href="#top">Become a Seller</a>
+    <a class="link" href="#top">🛒 Cart</a>
+  </div>
+</header>
+
+<nav class="cats"><div>
+  <a class="cat" href="#top"><span>📱</span>Mobiles</a>
+  <a class="cat" href="#top"><span>💻</span>Laptops</a>
+  <a class="cat" href="#top"><span>👕</span>Fashion</a>
+  <a class="cat" href="#top"><span>🏠</span>Home</a>
+  <a class="cat" href="#top"><span>📺</span>Appliances</a>
+  <a class="cat" href="#top"><span>🧸</span>Toys</a>
+  <a class="cat" href="#top"><span>🎧</span>Electronics</a>
+  <a class="cat" href="#top"><span>🛒</span>Grocery</a>
+  <a class="cat" href="#top"><span>✈️</span>Travel</a>
+</div></nav>
+
+<main id="top">
+  <div class="banner"><div class="slides">
+    <div class="slide s1"><div><h2>Big Billion Sale</h2><p>Up to 80% off on mobiles &amp; electronics</p><a class="btn" href="#deals">Shop Now</a></div><div class="big">📱</div></div>
+    <div class="slide s2"><div><h2>Fashion Fiesta</h2><p>Min 50% off on top brands</p><a class="btn" href="#fashion">Explore</a></div><div class="big">👗</div></div>
+    <div class="slide s3"><div><h2>Home Makeover</h2><p>Furniture &amp; decor starting at ₹299</p><a class="btn" href="#deals">View Deals</a></div><div class="big">🛋️</div></div>
+  </div></div>
+
+  <section class="box" id="deals">
+    <h3>Best of Electronics <a href="#deals">VIEW ALL</a></h3>
+    <div class="grid">
+      <div class="p"><div class="img">📱</div><h4>Galaxy Nova 5G</h4><div class="off">Up to 30% off</div><div class="price">₹17,999<s>₹25,999</s></div><span class="rate">4.4 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">💻</div><h4>UltraBook 14 Laptop</h4><div class="off">From ₹39,990</div><div class="price">₹42,490<s>₹59,990</s></div><span class="rate">4.2 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">🎧</div><h4>BassPro Headphones</h4><div class="off">Min 60% off</div><div class="price">₹1,299<s>₹3,499</s></div><span class="rate">4.1 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">⌚</div><h4>FitBand Smartwatch</h4><div class="off">Up to 70% off</div><div class="price">₹1,799<s>₹5,999</s></div><span class="rate">4.0 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">📷</div><h4>SnapCam Mirrorless</h4><div class="off">Special price</div><div class="price">₹48,999<s>₹62,000</s></div><span class="rate">4.6 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">📺</div><h4>Vision 43″ Smart TV</h4><div class="off">From ₹18,999</div><div class="price">₹21,499<s>₹36,999</s></div><span class="rate">4.3 ★</span><button class="add">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <section class="box" id="fashion">
+    <h3>Top Picks in Fashion <a href="#fashion">VIEW ALL</a></h3>
+    <div class="grid">
+      <div class="p"><div class="img">👕</div><h4>Cotton T-Shirts</h4><div class="off">Min 50% off</div><div class="price">₹299<s>₹799</s></div><span class="rate">4.3 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">👟</div><h4>Running Shoes</h4><div class="off">Up to 65% off</div><div class="price">₹899<s>₹2,499</s></div><span class="rate">4.2 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">👜</div><h4>Leather Handbags</h4><div class="off">From ₹499</div><div class="price">₹649<s>₹1,899</s></div><span class="rate">4.0 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">🕶️</div><h4>Aviator Sunglasses</h4><div class="off">Min 70% off</div><div class="price">₹349<s>₹1,299</s></div><span class="rate">4.1 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">👗</div><h4>Women’s Kurtis</h4><div class="off">Under ₹599</div><div class="price">₹449<s>₹1,199</s></div><span class="rate">4.4 ★</span><button class="add">Add to Cart</button></div>
+      <div class="p"><div class="img">🎒</div><h4>Laptop Backpacks</h4><div class="off">Up to 75% off</div><div class="price">₹499<s>₹1,999</s></div><span class="rate">4.2 ★</span><button class="add">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <div class="perks">
+      <div><span>🚚</span>Free Delivery</div>
+      <div><span>🔁</span>Easy Returns</div>
+      <div><span>🔒</span>Secure Payments</div>
+      <div><span>☎️</span>24×7 Support</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><h5>ABOUT</h5><a href="#top">Contact Us</a><a href="#top">About Us</a><a href="#top">Careers</a><a href="#top">Press</a></div>
+    <div><h5>HELP</h5><a href="#top">Payments</a><a href="#top">Shipping</a><a href="#top">Cancellation</a><a href="#top">FAQ</a></div>
+    <div><h5>POLICY</h5><a href="#top">Return Policy</a><a href="#top">Terms of Use</a><a href="#top">Security</a><a href="#top">Privacy</a></div>
+    <div><h5>SOCIAL</h5><a href="#top">Facebook</a><a href="#top">Instagram</a><a href="#top">YouTube</a><a href="#top">X</a></div>
+  </div>
+  <div class="copy">© 2026 FlipMart. A demo page built with HTML and CSS only.</div>
+</footer>
+</body>
+</html>
